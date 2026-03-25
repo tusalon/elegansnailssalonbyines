@@ -1,22 +1,22 @@
-// sw.js - Service Worker para Yali Nails
+// sw.js - Service Worker para Elegant Nails Salón by Inés 
 
-const CACHE_NAME = 'yalinails-v1';
+const CACHE_NAME = 'elegansnailssalonbyines-v1';
 const urlsToCache = [
-  '/yalinails/',
-  '/yalinails/index.html',
-  '/yalinails/admin.html',
-  '/yalinails/admin-login.html',
-  '/yalinails/setup-wizard.html',
-  '/yalinails/editar-negocio.html',
-  '/yalinails/manifest.json',
-  '/yalinails/icons/icon-72x72.png',
-  '/yalinails/icons/icon-96x96.png',
-  '/yalinails/icons/icon-128x128.png',
-  '/yalinails/icons/icon-144x144.png',
-  '/yalinails/icons/icon-152x152.png',
-  '/yalinails/icons/icon-192x192.png',
-  '/yalinails/icons/icon-384x384.png',
-  '/yalinails/icons/icon-512x512.png'
+  '/elegansnailssalonbyines/',
+  '/elegansnailssalonbyines/index.html',
+  '/elegansnailssalonbyines/admin.html',
+  '/elegansnailssalonbyines/admin-login.html',
+  '/elegansnailssalonbyines/setup-wizard.html',
+  '/elegansnailssalonbyines/editar-negocio.html',
+  '/elegansnailssalonbyines/manifest.json',
+  '/elegansnailssalonbyines/icons/icon-72x72.png',
+  '/elegansnailssalonbyines/icons/icon-96x96.png',
+  '/elegansnailssalonbyines/icons/icon-128x128.png',
+  '/elegansnailssalonbyines/icons/icon-144x144.png',
+  '/elegansnailssalonbyines/icons/icon-152x152.png',
+  '/elegansnailssalonbyines/icons/icon-192x192.png',
+  '/elegansnailssalonbyines/icons/icon-384x384.png',
+  '/elegansnailssalonbyines/icons/icon-512x512.png'
 ];
 
 // ============================================
@@ -108,7 +108,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/yalinails/icons/icon-192x192.png');
+            return caches.match('/elegansnailssalonbyines/icons/icon-192x192.png');
           }
           return new Response('Error de red', { status: 408 });
         });
@@ -138,6 +138,6 @@ self.addEventListener('message', event => {
   }
 });
 
-console.log('✅ Service Worker configurado para Yali Nails');
+console.log('✅ Service Worker configurado para Elegant Nails Salón by Inés ');
 console.log('📦 Cache:', CACHE_NAME);
 console.log('📄 Archivos a cachear:', urlsToCache.length);

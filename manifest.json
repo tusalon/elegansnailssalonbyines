@@ -1,20 +1,20 @@
 {
-  "name": "Yali Nails",
-  "short_name": "Yali",
+  "name": "Elegant Nails Salón by Inés ",
+  "short_name": "Elegant",
   "description": "Uñas y belleza - Tu espacio de cuidado personal",
-  "start_url": "/yalinails/",
-  "scope": "/yalinails/",
+  "start_url": "/elegansnailssalonbyines/",
+  "scope": "/elegansnailssalonbyines/",
   "display": "standalone",
   "background_color": "#ec4899",
   "theme_color": "#ec4899",
   "icons": [
     {
-      "src": "/yalinails/icons/icon-192x192.png",
+      "src": "/elegansnailssalonbyines/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/yalinails/icons/icon-512x512.png",
+      "src": "/elegansnailssalonbyines/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

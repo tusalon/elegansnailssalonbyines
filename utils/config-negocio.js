@@ -1,12 +1,12 @@
 // utils/config-negocio.js - VERSIÓN MULTI-TENANT CORREGIDA
-// CLIENTE: Yali Nails
+// CLIENTE: Elegant Nails Salón by Inés 
 
 console.log('🏢 config-negocio.js cargado');
 
 // ============================================
 // 🔥 CONFIGURACIÓN POR CLIENTE - ¡LO ÚNICO QUE CAMBIA!
 // ============================================
-const NEGOCIO_ID_POR_DEFECTO = 'f14be175-040c-40bf-908e-c0512bec05da'; // ID de Yali Nails
+const NEGOCIO_ID_POR_DEFECTO = 'b1bc1c63-0100-422d-a8cd-e97e6a624864'; // ID de Elegant Nails Salón by Inés 
 
 // Hacer accesible globalmente
 window.NEGOCIO_ID_POR_DEFECTO = NEGOCIO_ID_POR_DEFECTO;
@@ -116,7 +116,7 @@ window.cargarConfiguracionNegocio = async function(forceRefresh = false) {
  */
 window.getNombreNegocio = async function() {
     const config = await window.cargarConfiguracionNegocio();
-    return config?.nombre || 'Yali Nails';
+    return config?.nombre || 'Elegant Nails Salón by Inés ';
 };
 
 /**
@@ -124,7 +124,7 @@ window.getNombreNegocio = async function() {
  */
 window.getTelefonoDuenno = async function() {
     const config = await window.cargarConfiguracionNegocio();
-    return config?.telefono || '58364545';
+    return config?.telefono || '51589924';
 };
 
 /**
@@ -132,7 +132,7 @@ window.getTelefonoDuenno = async function() {
  */
 window.getEmailNegocio = async function() {
     const config = await window.cargarConfiguracionNegocio();
-    return config?.email || 'Yalixi91@gmail.com';
+    return config?.email || 'cousoocarizines@gmail.com';
 };
 
 /**
@@ -164,7 +164,7 @@ window.getHorarioAtencion = async function() {
  */
 window.getMensajeBienvenida = async function() {
     const config = await window.cargarConfiguracionNegocio();
-    return config?.mensaje_bienvenida || '¡Bienvenida a Yali Nails!';
+    return config?.mensaje_bienvenida || '¡Bienvenida a Elegant Nails Salón by Inés !';
 };
 
 /**
@@ -180,7 +180,7 @@ window.getMensajeConfirmacion = async function() {
  */
 window.getNtfyTopic = async function() {
     const config = await window.cargarConfiguracionNegocio();
-    return config?.ntfy_topic || 'yalinails';
+    return config?.ntfy_topic || 'elegansnailssalonbyines';
 };
 
 /**
@@ -205,5 +205,5 @@ setTimeout(async () => {
     await window.cargarConfiguracionNegocio();
 }, 500);
 
-console.log('✅ config-negocio.js listo para Yali Nails');
+console.log('✅ config-negocio.js listo para Elegant Nails Salón by Inés ');
 console.log('🏷️  ID configurado:', NEGOCIO_ID_POR_DEFECTO);

@@ -1,6 +1,6 @@
 // sw.js - Service Worker para Elegant Nails Salón by Inés 
 
-const CACHE_NAME = 'elegansnailssalonbyines-v25';
+const CACHE_NAME = 'elegansnailssalonbyines-v29';
 const urlsToCache = [
   '/elegansnailssalonbyines/',
   '/elegansnailssalonbyines/index.html',

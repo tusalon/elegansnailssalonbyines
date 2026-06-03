@@ -1,6 +1,6 @@
 // sw.js - Service Worker para Elegant Nails Salón by Inés 
 
-const CACHE_NAME = 'elegansnailssalonbyines-v29';
+const CACHE_NAME = 'elegansnailssalonbyines-v49';
 const urlsToCache = [
   '/elegansnailssalonbyines/',
   '/elegansnailssalonbyines/index.html',
@@ -17,7 +17,16 @@ const urlsToCache = [
   '/elegansnailssalonbyines/icons/icon-152x152.png',
   '/elegansnailssalonbyines/icons/icon-192x192.png',
   '/elegansnailssalonbyines/icons/icon-384x384.png',
-  '/elegansnailssalonbyines/icons/icon-512x512.png'
+  '/elegansnailssalonbyines/icons/icon-512x512.png',
+  '/elegansnailssalonbyines/vendor/react.production.min.js',
+  '/elegansnailssalonbyines/vendor/react-dom.production.min.js',
+  '/elegansnailssalonbyines/vendor/babel.min.js',
+  '/elegansnailssalonbyines/vendor/bcrypt.min.js',
+  '/elegansnailssalonbyines/vendor/tailwind-browser.js',
+  '/elegansnailssalonbyines/vendor/lucide/lucide.css',
+  '/elegansnailssalonbyines/vendor/lucide/lucide.woff2',
+  '/elegansnailssalonbyines/utils/push-config.js',
+  '/elegansnailssalonbyines/utils/push-notifications.js'
 ];
 
 // ============================================
@@ -137,6 +146,51 @@ self.addEventListener('message', event => {
       });
     });
   }
+});
+
+// ============================================
+// WEB PUSH OPCIONAL
+// ============================================
+self.addEventListener('push', event => {
+  let payload = {};
+
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (error) {
+    payload = {
+      title: 'RservasRoma',
+      body: event.data ? event.data.text() : 'Tienes una nueva notificación'
+    };
+  }
+
+  const title = payload.title || 'RservasRoma';
+  const options = {
+    body: payload.body || 'Tienes una nueva notificación',
+    icon: '/elegansnailssalonbyines/icons/icon-192x192.png',
+    badge: '/elegansnailssalonbyines/icons/icon-96x96.png',
+    tag: payload.tag || 'rservasroma',
+    data: {
+      url: payload.url || '/elegansnailssalonbyines/admin.html',
+      ...(payload.data || {})
+    }
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+
+  const targetUrl = event.notification?.data?.url || '/elegansnailssalonbyines/admin.html';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
+      for (const client of clientList) {
+        if (client.url.includes(targetUrl) && 'focus' in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+      return null;
+    })
+  );
 });
 
 console.log('✅ Service Worker configurado para Elegant Nails Salón by Inés ');
